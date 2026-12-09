@@ -136,7 +136,7 @@ describe("price tampering", () => {
     assert.equal(stored.payMode, "full");
   });
 
-  it("stores 50% advance for cab bookings without changing trip total", () => {
+  it("stores the full fare as cash for cab bookings", () => {
     const snapshot = composeFare({
       baseFare: 3000,
       couponResult: { code: "", discount: 0 },
@@ -144,9 +144,9 @@ describe("price tampering", () => {
       serviceType: "cab"
     });
     assert.equal(snapshot.finalAmount, 3000);
-    assert.equal(snapshot.advanceAmount, 1500);
-    assert.equal(snapshot.balanceAmount, 1500);
-    assert.equal(snapshot.payMode, "advance");
+    assert.equal(snapshot.advanceAmount, 3000);
+    assert.equal(snapshot.balanceAmount, 0);
+    assert.equal(snapshot.payMode, "full");
   });
 
   it("uses admin pricePerKm for extra km instead of package extraKmRate", () => {

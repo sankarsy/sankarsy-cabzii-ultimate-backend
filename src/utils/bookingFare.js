@@ -270,10 +270,9 @@ function composeFare({
   const tax = 0;
   const discount = Math.max(0, num(couponResult?.discount));
   const finalAmount = Math.max(0, Math.round(num(baseFare) + num(fees) + tax - discount));
-  const kind = String(serviceType || "").toLowerCase();
-  const payMode = kind === "cab" || kind === "driver" ? "advance" : "full";
-  const advanceAmount = payMode === "advance" ? Math.round(finalAmount * 0.5) : finalAmount;
-  const balanceAmount = Math.max(0, finalAmount - advanceAmount);
+  const payMode = "full";
+  const advanceAmount = finalAmount;
+  const balanceAmount = 0;
   return {
     baseFare: Math.round(num(baseFare)),
     discount,
